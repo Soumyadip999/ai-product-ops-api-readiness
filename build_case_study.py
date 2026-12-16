@@ -1,5 +1,5 @@
 from __future__ import annotations
-import csv, json
+import csv, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,8 +19,110 @@ category_blurbs = {
  "Finance and Fintech":"payments, banking data, accounting, and financial operations",
  "AI Research and Media-native":"AI-assisted research, meeting capture, and media workflows",
 }
+product_blurbs = {
+"Salesforce":"Cloud CRM for sales, service, marketing, and customer data.",
+"HubSpot":"Customer platform combining CRM, marketing, sales, service, and content tools.",
+"Pipedrive":"Sales CRM centered on visual deal pipelines and activity tracking.",
+"Attio":"Flexible CRM for relationship data, workflows, and sales teams.",
+"Twenty":"Open-source CRM for contacts, companies, and sales workflows.",
+"Podio":"Customizable work management platform built around apps and items.",
+"Zoho CRM":"CRM for leads, deals, customer interactions, and sales automation.",
+"Close":"Sales CRM with built-in calling, email, and sales engagement tools.",
+"Copper":"CRM for managing customer relationships alongside Google Workspace.",
+"DealCloud":"Relationship intelligence and deal management for financial services.",
+"Zendesk":"Customer service platform for ticketing, messaging, and support operations.",
+"Intercom":"Customer messaging platform for support, engagement, and AI-assisted service.",
+"Freshdesk":"Helpdesk software for organizing support tickets and service teams.",
+"Front":"Shared inbox and customer operations platform for collaborative support.",
+"Pylon":"B2B customer support platform for account and service workflows.",
+"LiveAgent":"Helpdesk suite with ticketing, live chat, and call center tools.",
+"Plain":"B2B customer support platform built around shared inboxes and workflows.",
+"Help Scout":"Customer support software with shared inbox, help center, and messaging.",
+"Gorgias":"Customer service helpdesk tailored to ecommerce brands.",
+"Gladly":"Customer service platform organizing support around people and conversations.",
+"Slack":"Team messaging and collaboration platform with channels and apps.",
+"Twilio":"Cloud communications APIs for messaging, voice, email, and verification.",
+"Zoho Cliq":"Team chat and collaboration product in the Zoho workplace suite.",
+"Lark (Larksuite)":"Workplace suite combining chat, documents, meetings, and collaboration.",
+"Pumble":"Team messaging app with channels, direct messages, and collaboration.",
+"Discord":"Community communication platform built around servers, channels, and voice.",
+"Telegram":"Cloud messaging platform with bots, groups, and channels.",
+"WhatsApp Business":"Business messaging tools for customer conversations on WhatsApp.",
+"Aircall":"Cloud phone system and calling platform for sales and support teams.",
+"Vonage":"Communications platform offering voice, messaging, and video APIs.",
+"Google Ads":"Online advertising platform for campaigns across Google properties.",
+"Meta Ads":"Advertising tools for campaigns across Facebook, Instagram, and Meta audiences.",
+"LinkedIn Ads":"Advertising platform for reaching professional audiences on LinkedIn.",
+"GoHighLevel":"Agency marketing and sales platform with CRM and automation tools.",
+"Mailchimp":"Email marketing and audience platform for campaigns and automation.",
+"Klaviyo":"Marketing automation platform for ecommerce email and SMS campaigns.",
+"systeme.io":"Business platform for funnels, email marketing, courses, and sales.",
+"Pinterest":"Visual discovery platform with publishing and advertising tools.",
+"Threads (Meta)":"Text-based social network from Meta for publishing and conversations.",
+"SendGrid":"Email delivery and marketing platform with transactional email APIs.",
+"Shopify":"Commerce platform for online stores, products, orders, and payments.",
+"WooCommerce":"Open-source ecommerce plugin and APIs for WordPress stores.",
+"BigCommerce":"Hosted ecommerce platform for storefronts, catalogues, and orders.",
+"Salesforce Commerce Cloud":"Enterprise commerce platform for digital storefronts and shopping journeys.",
+"Magento (Adobe Commerce)":"Commerce platform for customizable online stores and digital operations.",
+"Squarespace":"Website builder and commerce platform for websites, content, and stores.",
+"Ecwid":"Ecommerce tools for adding online stores to websites and social channels.",
+"Gumroad":"Platform for creators to sell digital products, memberships, and downloads.",
+"Amazon Selling Partner":"APIs for sellers and vendors to manage Amazon marketplace operations.",
+"Fanbasis":"Creator commerce platform for selling services, experiences, and digital products.",
+"DataForSEO":"APIs providing search engine results and marketing data.",
+"SE Ranking":"SEO platform for keyword research, rankings, audits, and competitor analysis.",
+"Ahrefs":"SEO and marketing intelligence tools for backlinks, keywords, and content.",
+"MrScraper":"Web scraping platform for extracting structured data from websites.",
+"Apify":"Cloud platform for web scraping and browser automation actors.",
+"Firecrawl":"Web data API for crawling sites and converting pages into usable content.",
+"Bright Data":"Web data collection platform with proxies, scraping, and datasets.",
+"Sherlock":"Open-source OSINT tool for finding profiles associated with usernames.",
+"Waterfall.io":"B2B data platform for company intelligence and contact enrichment.",
+"Clay":"Data enrichment and workflow platform for prospecting and GTM teams.",
+"GitHub":"Code hosting and collaboration platform for repositories and development workflows.",
+"Vercel":"Cloud platform for deploying and operating frontend applications.",
+"Netlify":"Web development platform for building, deploying, and hosting websites.",
+"Cloudflare":"Internet infrastructure platform for networking, security, and edge applications.",
+"Supabase":"Backend platform providing Postgres database, authentication, storage, and APIs.",
+"Neo4j":"Graph database platform for storing and querying connected data.",
+"Snowflake":"Cloud data platform for warehousing, analytics, and data sharing.",
+"MongoDB Atlas":"Managed cloud platform for MongoDB databases and data services.",
+"Datadog":"Monitoring and observability platform for infrastructure, applications, and logs.",
+"Sentry":"Error monitoring and performance tracing for software applications.",
+"Notion":"Workspace for notes, documents, databases, and team knowledge.",
+"Airtable":"Collaborative database and app platform built around flexible tables.",
+"Linear":"Issue tracking and project management software for product teams.",
+"Jira":"Project and issue tracking platform for software and business teams.",
+"Asana":"Work management platform for tasks, projects, and team goals.",
+"Monday.com":"Work operating system for projects, processes, and team collaboration.",
+"ClickUp":"Work management suite for tasks, docs, goals, and project collaboration.",
+"Coda":"Collaborative documents combining text, tables, and lightweight apps.",
+"Smartsheet":"Spreadsheet-style work management for projects and operations.",
+"Harvest":"Time tracking and invoicing software for teams and services businesses.",
+"Stripe":"Payments and financial infrastructure APIs for internet businesses.",
+"Plaid":"APIs connecting applications to financial accounts and banking data.",
+"Binance":"Cryptocurrency exchange offering trading and digital asset services.",
+"Paygent Connect":"Payment gateway services for accepting and processing transactions.",
+"iPayX":"Payment and financial data APIs for transaction auditing and rates.",
+"QuickBooks":"Accounting software for invoicing, expenses, and business finances.",
+"Xero":"Cloud accounting platform for small businesses and advisors.",
+"Brex":"Business finance platform for cards, expenses, and spend management.",
+"Ramp":"Corporate cards and finance automation for company spending.",
+"PitchBook":"Financial data and research platform for private and public markets.",
+"NotebookLM":"AI research assistant that answers questions grounded in supplied sources.",
+"Otter AI":"AI meeting assistant for transcription, summaries, and conversation notes.",
+"Fathom":"AI meeting assistant for recording, transcription, and summaries.",
+"Consensus":"AI research search engine for evidence in scientific papers.",
+"Reducto":"Document processing APIs for extracting structured data from files.",
+"Devin":"AI software engineering agent for coding and development tasks.",
+"Higgsfield":"AI creative platform for generating and editing video content.",
+"Mermaid CLI":"Command-line renderer for turning Mermaid diagrams into image files.",
+"YouTube Transcript":"API service for retrieving transcript text and metadata from YouTube videos.",
+"Grain":"AI meeting recording and insights platform for customer conversations.",
+}
 for a in apps:
-    a["description"] = f'{a["app"]} supports {category_blurbs.get(a["category"], "business workflows")}.'
+    a["description"] = product_blurbs.get(a["app"], f'{a["app"]} supports {category_blurbs.get(a["category"], "business workflows")}.' )
 
 facts = {
  "Salesforce": ["OAuth 2.0", "Mixed: free dev org; org admin setup", "REST API; broad CRM resources", "MCP: not independently checked", "Build; org setup is the main friction", "OAuth client creation policy changed in Spring 2026"],
@@ -102,6 +204,27 @@ with (ROOT / "research-matrix.csv").open("w", encoding="utf-8-sig", newline="") 
     writer.writeheader()
     writer.writerows({k: r[k] for k in fields} for r in rows)
 checked_rows = [r for r in rows if r["status"] == "Checked"]
+def mentions(row, pattern):
+    return bool(re.search(pattern, " ".join(row[k] for k in ("auth", "access", "surface", "mcp", "build", "note")).lower()))
+oauth_n = sum(mentions(r, r"\boauth\b") for r in rows)
+key_token_n = sum(mentions(r, r"\b(api |access |personal )?(key|token|pat)\b") for r in rows)
+both_auth_n = sum(mentions(r, r"\boauth\b") and mentions(r, r"\b(api |access |personal )?(key|token|pat)\b") for r in rows)
+scope_n = sum(mentions(r, r"scope|permission") for r in rows)
+admin_n = sum(mentions(r, r"admin|role|owner") for r in rows)
+approval_n = sum(mentions(r, r"approval|review|gated|gate") for r in rows)
+entitlement_n = sum(mentions(r, r"plan|paid|entitlement|commercial") for r in rows)
+conditional_n = sum(r["build"].lower().startswith("conditional") for r in rows)
+build_labeled_n = sum(r["build"].lower().startswith("build") for r in rows)
+gate_pattern = r"approval|review|gated|gate|limited preview|production access|requires? |admin|role|entitlement|paid|commercial|restricted"
+selfserve_pattern = r"self-serve|self client|self-client|free account|self authorize"
+category_rows = []
+for category in dict.fromkeys(a["category"] for a in apps):
+    subset = [r for r in rows if r["category"] == category]
+    selfserve = sum(mentions(r, selfserve_pattern) for r in subset)
+    gate = sum(mentions(r, gate_pattern) for r in subset)
+    both = sum(mentions(r, selfserve_pattern) and mentions(r, gate_pattern) for r in subset)
+    category_rows.append(f"<tr><td>{category}</td><td>{len(subset)}</td><td>{selfserve}</td><td>{gate}</td><td>{both}</td></tr>")
+category_table = "".join(category_rows)
 html = r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A source-linked research pipeline and verification case study for 100 SaaS and API products."><title>100 APIs, one research loop</title>
 <style>
@@ -109,12 +232,13 @@ html = r'''<!doctype html>
 @media(max-width:820px){.wrap{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.insights,.two{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.audit-grid{grid-template-columns:1fr}.hero{padding-top:38px}}
 </style></head><body><div class="wrap">
 <div class="top"><div class="eyebrow">Product operations · API readiness</div><div class="stamp">Research cut · 16 Dec 2026</div></div>
-<header class="hero"><div class="eyebrow">100 apps · one repeatable research loop</div><h1>The API is rarely the blocker.<br><span>Access is.</span></h1><p>In the independently audited slice, documented API surface was usually sufficient; friction came from account ownership, admin consent, production access levels, and commercial entitlement.</p><div class="hero-note"><strong>Research status:</strong> 100 app leads catalogued; __CHECKED__ rows populated from first-party vendor documentation; 10 of those were independently audited against a recorded first-pass answer; __QUEUED__ remain in the agent queue. The page distinguishes source-backed findings from open research.</div></header>
-<div class="stats"><div class="stat"><b>100</b><span>apps in the assignment list</span></div><div class="stat"><b>__CHECKED__</b><span>source-backed app rows</span></div><div class="stat"><b>__QUEUED__</b><span>queued for agent research</span></div><div class="stat"><b>4 → 10</b><span>manual first-pass exact matches, then checked, in the 10-row audited sample</span></div></div>
-<section><h2>What the checked slice says</h2><p class="sub">The takeaways below describe the ten checked apps, not a statistical estimate of all 100. The sample is purposive: high-change, representative, and gated cases.</p><div class="insights">
-<article class="insight"><span class="tag">01 · Auth</span><h3>OAuth dominates user-connected SaaS</h3><p>Sales, collaboration, commerce, and marketing tools commonly use OAuth or scoped tokens. Server-to-server products often add API keys. Credential labels alone hide who must grant scopes and what tenant or role the token inherits.</p></article>
-<article class="insight"><span class="tag">02 · Access</span><h3>“Self-serve” has more than one meaning</h3><p>A developer may create an app without sales, while each customer still needs an admin-approved install. Production access can be a separate application step; test credentials do not prove production readiness.</p></article>
-<article class="insight"><span class="tag">03 · Buildability</span><h3>Entitlement is the repeat blocker</h3><p>Public REST/GraphQL surface is often adequate. More common blockers are restricted scopes, role or business verification, app review, data contracts, plan requirements, and ambiguous product/API boundaries.</p></article>
+<header class="hero"><div class="eyebrow">100 apps · one repeatable research loop</div><h1>The API is rarely the blocker.<br><span>Access is.</span></h1><p>Across the inventory, common friction signals are user consent, admin permissions, production review, and commercial entitlement. These are matrix patterns; independent manual verification covers a separate 10-app sample.</p><div class="hero-note"><strong>Research status:</strong> 100/100 rows contain source-linked profiles; 10/100 were independently audited against a recorded first-pass answer. The research agent is implemented but was not run end to end here. The remaining 90 rows are outside the manual accuracy sample.</div></header>
+<div class="stats"><div class="stat"><b>100</b><span>apps in the assignment list</span></div><div class="stat"><b>__CHECKED__</b><span>source-linked profile rows</span></div><div class="stat"><b>__QUEUED__</b><span>rows outside manual audit</span></div><div class="stat"><b>4 → 10</b><span>manual first-pass exact matches, then checked, in the 10-row audited sample</span></div></div>
+<section><h2>Inventory patterns across 100 rows</h2><p class="sub">The counts below describe phrases and verdicts in the curated matrix, not a statistical estimate of actual vendor onboarding outcomes. Manual verification is the separate 10-app sample.</p><div class="insights">
+<article class="insight"><span class="tag">01 · Auth signals · 100 rows</span><h3>OAuth and API credentials often coexist</h3><p>OAuth appears in __OAUTH_N__ of 100 auth summaries; API key/token language appears in __KEY_N__. __BOTH_N__ mention both, so credential choice often depends on whether the build is own-account automation or a customer-installed integration.</p></article>
+<article class="insight"><span class="tag">02 · Access phrases · 100 rows</span><h3>Self-serve paths still meet gates</h3><p>Across categories, matrix entries mention a self-serve route alongside explicit gate terms such as admin role, review, paid plan, or entitlement. Counts are overlapping phrase signals in the 100-row matrix, not audited pass rates. See category breakdown below.</p></article>
+<article class="insight"><span class="tag">03 · Buildability labels · 100 rows</span><h3>35 are conditional; friction repeats</h3><p>__CONDITIONAL_N__ rows carry a Conditional buildability verdict and __BUILD_N__ are labeled Build. Scope/permission language appears in __SCOPE_N__; admin/role/owner language in __ADMIN_N__; plan or commercial entitlement in __ENTITLEMENT_N__. These categories overlap.</p></article>
+<section><h2>Access signals by category</h2><p class="sub">Rows count whether the access field mentions a self-serve route and/or common gate terms. Categories overlap: a product can support self-service and still need admin consent, a paid plan, or production review. This is a text classification of the matrix, not a measure of actual onboarding success.</p><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Category</th><th>Apps</th><th>Self-serve phrase</th><th>Gate phrase</th><th>Both</th></tr></thead><tbody>__CATEGORY_ROWS__</tbody></table></div><p class="notice">Aggregate inventory signals: OAuth __OAUTH_N__/100; API key/token __KEY_N__/100; explicit approval/review __APPROVAL_N__/100; Conditional verdict __CONDITIONAL_N__/100. Patterns are descriptive of this curated matrix; the manual accuracy check is the separate 10-app sample.</p></section>
 </div></section>
 <section class="two"><article class="panel"><h2>Agent workflow</h2><p class="sub">A source-first research pass with checkpointing and a human review queue.</p><div class="flow"><div class="step"><b>01</b><strong>Seed</strong><p>Load app, category, and official-doc lead from the assignment.</p></div><div class="step"><b>02</b><strong>Search</strong><p>Search official docs/changelogs for auth, onboarding, API surface, MCP.</p></div><div class="step"><b>03</b><strong>Structure</strong><p>Return strict JSON with evidence URLs, confidence, and unknowns.</p></div><div class="step"><b>04</b><strong>Verify</strong><p>Compare stratified sample; resolve conflicts and update the row.</p></div></div><div class="callout"><strong>Human needed:</strong> resolve old-vs-new docs, separate developer credentials from customer authorization, and decide when “product has an API” does not mean “this product has a public API.” Example: the Gemini Notebook API preview is not interchangeable with the consumer NotebookLM product.</div></article><article class="panel"><h2>Runnable proof</h2><p>The included research agent uses the OpenAI Responses API web-search tool, enforces a JSON schema, saves after each five-app batch, retries transient failures, and leaves missing evidence as <em>Unknown</em>.</p><p style="margin:13px 0 6px"><span class="mono">pip install -r requirements.txt</span></p><p style="margin:0"><span class="mono">$env:OPENAI_API_KEY="…"</span></p><p style="margin:8px 0 0"><span class="mono">python research_agent.py --input apps.csv --output findings.json</span></p><div class="callout">The full run makes 20 web-search-enabled model requests at batch size 5. API and search usage may be billed by the account used to run it. This deliverable includes the trigger and checkpoint pipeline; it does not claim that this workspace ran all 100 API calls.</div><a class="download" href="research_agent.py" download>Research agent</a><a class="download" href="apps.csv" download>100-app input CSV</a><a class="download" href="research-matrix.csv" download>Research matrix CSV</a><a class="download" href="verification.csv" download>Audit notes CSV</a><a class="download" href="README.md" download>Run instructions</a></article></section>
 <section><h2>Verification loop · 10-row stratified sample</h2><p class="sub">The manual pre-check pass was scored as an exact match only when its main auth, onboarding gate, and API availability call all matched the docs. It matched 4/10 rows. Opening current first-party docs corrected outdated or over-broad answers: 10/10 exact on this small, deliberately difficult sample. This is not an accuracy estimate for the remaining 90.</p><div class="audit-grid" id="audits"></div></section>
@@ -131,7 +255,7 @@ const body=document.getElementById('rows'), q=document.getElementById('q'), stat
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){let term=q.value.toLowerCase(), c=cat.value, s=state.value;let shown=rows.filter(x=>(!c||x.category===c)&&(!s||x.status===s)&&(!term||[x.app,x.category,x.description,x.auth,x.access,x.surface,x.mcp,x.build,x.note].join(' ').toLowerCase().includes(term)));count.textContent=`${shown.length} of ${rows.length} apps`;body.innerHTML=shown.map(x=>`<tr><td>${esc(x.app)}<div class="small">${esc(x.category)} · <span class="badge ${x.status==='Queued'?'pending':''}">${x.status}</span></div></td><td>${esc(x.auth)}</td><td>${esc(x.access)}</td><td>${esc(x.surface)}</td><td>${esc(x.mcp)}</td><td>${esc(x.build)}</td><td><a href="${esc(x.source)}" target="_blank" rel="noreferrer">${x.status==='Checked'?'Reviewed docs':'Open source lead'} ↗</a><div class="small">${esc(x.note)}</div></td></tr>`).join('')}
 q.addEventListener('input',render);cat.addEventListener('change',render);state.addEventListener('change',render);render();
-</script></body></html>'''.replace("__DATA__", payload).replace("__CHECKED__", str(len(checked_rows))).replace("__QUEUED__", str(len(rows)-len(checked_rows)))
+</script></body></html>'''.replace("__DATA__", payload).replace("__CHECKED__", str(len(checked_rows))).replace("__QUEUED__", str(len(rows)-len(checked))).replace("__OAUTH_N__", str(oauth_n)).replace("__KEY_N__", str(key_token_n)).replace("__BOTH_N__", str(both_auth_n)).replace("__CONDITIONAL_N__", str(conditional_n)).replace("__BUILD_N__", str(build_labeled_n)).replace("__SCOPE_N__", str(scope_n)).replace("__ADMIN_N__", str(admin_n)).replace("__ENTITLEMENT_N__", str(entitlement_n)).replace("__APPROVAL_N__", str(approval_n)).replace("__CATEGORY_ROWS__", category_table)
 (ROOT / "case-study.html").write_text(html, encoding="utf-8")
 print(f"Wrote {ROOT / 'case-study.html'} with {len(rows)} app rows and {len(checked)} audit records")
 
