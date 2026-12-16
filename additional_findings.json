@@ -1,0 +1,792 @@
+[
+ {
+  "app": "Zoho Cliq",
+  "auth": "OAuth 2.0 access token; registered client",
+  "access": "Self-serve client registration; user consent and scopes",
+  "surface": "REST API for channels, bots, chats, users and messages",
+  "mcp": "Not checked",
+  "build": "Build; endpoint scopes and org permissions",
+  "note": "Developer console registration and grant flow; HTTPS required.",
+  "source": "https://www.zoho.com/cliq/help/restapi/v2/"
+ },
+ {
+  "app": "Lark (Larksuite)",
+  "auth": "App, tenant, or user access token",
+  "access": "Self-serve developer app; scopes need review/release; tenant admin approval for org use",
+  "surface": "Open Platform APIs for docs, chat, calendar, Base, contacts and more",
+  "mcp": "Official OpenAPI MCP tool documented",
+  "build": "Conditional; permissions and release review",
+  "note": "Token identity determines app/tenant/user access; app scopes may require approval.",
+  "source": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes"
+ },
+ {
+  "app": "Telegram",
+  "auth": "Bot token issued by BotFather",
+  "access": "Self-serve bot creation; user must add bot to chats/groups",
+  "surface": "HTTPS Bot API for messaging, updates, webhooks and bot actions",
+  "mcp": "Not checked",
+  "build": "Build; bot interaction model and user initiation",
+  "note": "Each bot token authenticates all Bot API calls; token is placed in API URL.",
+  "source": "https://core.telegram.org/bots/api"
+ },
+ {
+  "app": "Vonage",
+  "auth": "API key/secret Basic Auth or application JWT",
+  "access": "Self-serve developer signup/trial; payment method or account verification for some production features",
+  "surface": "REST APIs for SMS, Voice, Messages, Verify, Video; product-specific auth",
+  "mcp": "Not checked",
+  "build": "Conditional; per-product auth and production provisioning",
+  "note": "Auth varies by product; do not assume a single credential flow covers every API.",
+  "source": "https://developer.vonage.com/en/getting-started/concepts/authentication"
+ },
+ {
+  "app": "Pinterest",
+  "auth": "OAuth 2.0 access token; client credentials for supported endpoints",
+  "access": "Business account and app approval required; Trial then Standard access review",
+  "surface": "REST API v5 for pins, boards, ads, analytics and catalogs",
+  "mcp": "Not checked",
+  "build": "Conditional; app approval/access tier and scopes",
+  "note": "API access requires business account; trial tokens/sandbox ease testing, Standard access reviewed.",
+  "source": "https://developer.pinterest.com/docs/key-concepts/access-tiers/"
+ },
+ {
+  "app": "Squarespace",
+  "auth": "Site API key for custom app; OAuth 2.0 for extensions",
+  "access": "Custom apps require Commerce Advanced plan; public Extensions require OAuth client registration",
+  "surface": "Commerce APIs for inventory, orders, products, profiles, transactions, webhooks",
+  "mcp": "Official MCP Commerce tools documented",
+  "build": "Conditional; plan and public OAuth client registration",
+  "note": "API key/token is site-bound; Squarespace Extensions must use OAuth.",
+  "source": "https://commerce-apis.squarespace.com/commerce-apis/authentication-and-permissions"
+ },
+ {
+  "app": "BigCommerce",
+  "auth": "OAuth API account/access token; legacy basic auth not available to new stores",
+  "access": "Store admin creates scoped API accounts; app marketplace flow for third-party multi-store integration",
+  "surface": "REST, GraphQL Admin, Storefront and B2B APIs",
+  "mcp": "Not checked",
+  "build": "Build; merchant scopes and endpoint-specific account type",
+  "note": "Store-, app-, and account-level OAuth API accounts support different resource contexts.",
+  "source": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts"
+ },
+ {
+  "app": "Ecwid",
+  "auth": "OAuth 2.0 private/public access token",
+  "access": "Self-serve app installation; merchant approves scopes",
+  "surface": "REST API for store, products, orders, customers and promotions",
+  "mcp": "Not checked",
+  "build": "Build; merchant authorization and token scopes",
+  "note": "Private token can modify data; public token is read-only; both persist while app installed.",
+  "source": "https://api-docs.ecwid.com/"
+ },
+ {
+  "app": "DataForSEO",
+  "auth": "Basic Auth with API login and generated API password",
+  "access": "Free account and dashboard credentials; $1 test credit; usage-based paid API calls",
+  "surface": "REST APIs for SERP, keywords, backlinks, business data and related SEO datasets",
+  "mcp": "Not checked",
+  "build": "Build; usage costs and rate/credit management",
+  "note": "API password differs from account password; API playground supports live calls.",
+  "source": "https://docs.dataforseo.com/v3/auth/"
+ },
+ {
+  "app": "SE Ranking",
+  "auth": "API key via Token authorization",
+  "access": "Self-serve API trial with 100k credits for 14 days; paid plan/credits thereafter",
+  "surface": "Data API and Project API for SEO research and project management",
+  "mcp": "MCP listed in API dashboard/docs",
+  "build": "Conditional; credit entitlements and subscription limits",
+  "note": "Single API key covers both APIs; plan determines endpoint access and Data API credits.",
+  "source": "https://help.seranking.com/hc/en-us/articles/22447958135068-Getting-Started-with-SE-Ranking-s-API"
+ },
+ {
+  "app": "Apify",
+  "auth": "Bearer API token",
+  "access": "Self-serve account and token; plan/compute usage limits apply",
+  "surface": "REST API for Actors, tasks, datasets, key-value stores and webhooks",
+  "mcp": "Apify MCP server in vendor platform",
+  "build": "Build; usage/compute costs and Actor-specific input",
+  "note": "Token shown only on creation/rotation; endpoint permissions vary.",
+  "source": "https://docs.apify.com/integrations/api"
+ },
+ {
+  "app": "Netlify",
+  "auth": "Personal access token or scoped OAuth access token",
+  "access": "Self-serve token; access follows user/team membership and scopes",
+  "surface": "REST API for sites, deploys, builds, forms and team resources",
+  "mcp": "Not checked",
+  "build": "Build; team context and permissions",
+  "note": "API supports bearer token authentication; OAuth-issued tokens can be scoped.",
+  "source": "https://developers.netlify.com/guides/generating-personal-access-tokens-with-netlify-oauth/"
+ },
+ {
+  "app": "Cloudflare",
+  "auth": "Scoped API token (preferred); legacy global API key exists",
+  "access": "Self-serve dashboard token creation; permissions/resource scope selected by user",
+  "surface": "Broad REST API for account and zone products",
+  "mcp": "Not checked",
+  "build": "Build; token scope/resource constraints",
+  "note": "Create least-privilege tokens in dashboard and check endpoint-specific permissions.",
+  "source": "https://developers.cloudflare.com/api/overview/"
+ },
+ {
+  "app": "Supabase",
+  "auth": "Publishable or secret API keys plus Supabase Auth user JWT",
+  "access": "Self-serve project keys; secret key server-only; table/API access depends on grants and RLS",
+  "surface": "REST Data API and project/service APIs; generated from Postgres schema",
+  "mcp": "Not checked",
+  "build": "Build; RLS/grants and new-key migration need care",
+  "note": "Publishable keys rely on RLS; secret keys bypass RLS. Legacy anon/service_role keys scheduled for deprecation.",
+  "source": "https://supabase.com/docs/guides/getting-started/api-keys"
+ },
+ {
+  "app": "Neo4j",
+  "auth": "Database username/password Basic Auth or configured bearer/SSO",
+  "access": "Self-serve for own database; instance administrator/user permissions govern access",
+  "surface": "Query API and other Neo4j HTTP endpoints for Cypher and database operations",
+  "mcp": "Neo4j MCP docs available; server/auth setup varies",
+  "build": "Build; database deployment and user privileges",
+  "note": "Query API requires credentials unless authentication is disabled; bearer requires SSO configuration.",
+  "source": "https://neo4j.com/docs/query-api/current/authentication-authorization/"
+ },
+ {
+  "app": "Airtable",
+  "auth": "Personal access token for individual use; OAuth for third-party integrations",
+  "access": "Self-serve PAT with chosen scopes/resources; plan and base permissions apply",
+  "surface": "REST Web API plus metadata API for bases and records",
+  "mcp": "Not checked",
+  "build": "Build; token scopes, base grants, and rate/plan limits",
+  "note": "Legacy API keys were phased out; PAT/OAuth remove legacy key limitations.",
+  "source": "https://support.airtable.com/articles/6292134965-getting-started-with-airtable-s-web-api"
+ },
+ {
+  "app": "Linear",
+  "auth": "Personal API key or OAuth 2.0",
+  "access": "Members/permitted users create personal keys; OAuth for third-party apps",
+  "surface": "GraphQL API with query/mutation coverage and webhooks",
+  "mcp": "Agent/API docs available; MCP not checked",
+  "build": "Build; user role and OAuth scopes",
+  "note": "Personal key is for scripts; integrations for others should use OAuth.",
+  "source": "https://linear.app/developers/graphql"
+ },
+ {
+  "app": "Jira",
+  "auth": "OAuth 2.0 (3LO) recommended; account API token for basic auth; app-specific schemes",
+  "access": "Self-serve developer app and API token; user/admin approval and product permissions apply",
+  "surface": "Jira Cloud REST API v3 and platform APIs",
+  "mcp": "Atlassian Rovo MCP available, OAuth and admin controls",
+  "build": "Build; site admin consent, scopes and product permissions",
+  "note": "Authentication options differ for direct REST integrations vs Atlassian Connect apps.",
+  "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/"
+ },
+ {
+  "app": "ClickUp",
+  "auth": "Personal API token or OAuth 2.0 authorization code",
+  "access": "Self-serve personal token; only Workspace owners/admins can create OAuth apps",
+  "surface": "REST API for workspaces, spaces, folders, lists, tasks and time tracking",
+  "mcp": "Not checked",
+  "build": "Build; workspace-owner/admin app registration for third-party OAuth",
+  "note": "Personal token suits own scripts; OAuth authorizes user-selected workspaces for public apps.",
+  "source": "https://developer.clickup.com/docs/authentication"
+ },
+ {
+  "app": "Asana",
+  "auth": "Personal access token; OAuth 2.0; service account options",
+  "access": "Self-serve PAT tied to user; OAuth for apps acting on behalf of users; view-only licenses restricted",
+  "surface": "REST API for tasks, projects, teams, users, portfolios and webhooks",
+  "mcp": "Not checked",
+  "build": "Build; user permissions, plan features and app scopes",
+  "note": "PAT inherits creator's Asana authorization; use OAuth for integrations distributed to others.",
+  "source": "https://developers.asana.com/docs/authentication"
+ },
+ {
+  "app": "Monday.com",
+  "auth": "Personal V2 API token; OAuth 2.1 app tokens",
+  "access": "Self-serve personal tokens; OAuth apps require installation/consent, typically admin",
+  "surface": "GraphQL API v2 for boards, items, users, workspaces and webhooks",
+  "mcp": "Not checked",
+  "build": "Build; mirror account permissions and app scopes",
+  "note": "Personal token mirrors current user's UI permissions; OAuth scopes are app-specific.",
+  "source": "https://developer.monday.com/api-reference/docs/authentication"
+ },
+ {
+  "app": "Otter AI",
+  "auth": "Bearer API key for Public API; OAuth for Otter MCP",
+  "access": "Public API is Enterprise-only; account admin may need to enable it; MCP requires authenticated Otter access",
+  "surface": "Public API for channels, conversations, transcripts and audio; separate MCP server for connected clients",
+  "mcp": "Official MCP server documented",
+  "build": "Conditional; Enterprise entitlement for API and account authorization",
+  "note": "Treat Public API and MCP as different integration surfaces; confirm workspace plan before planning API-based automation.",
+  "source": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+ },
+ {
+  "app": "Fathom",
+  "auth": "User-level API key; OAuth for partner integrations",
+  "access": "Self-serve API key can access user's and shared team meetings; partner OAuth has separate marketplace process",
+  "surface": "Public API for meetings/transcripts; MCP integration available",
+  "mcp": "Official MCP integration documented",
+  "build": "Build for own-user API; conditional for multi-customer OAuth distribution",
+  "note": "API docs are public; rate limit documented at 60 requests/minute.",
+  "source": "https://help.fathom.video/en/articles/8368641"
+ },
+ {
+  "app": "Devin",
+  "auth": "Bearer service-user API key or personal access token (API v3); legacy keys deprecated",
+  "access": "Service-user key setup requires organization admin; personal access token available in beta",
+  "surface": "REST API v3 for Devin sessions and organization workflows",
+  "mcp": "API/MCP access uses Devin credentials",
+  "build": "Conditional; organization membership, admin setup and API version",
+  "note": "Use current v3 authentication guidance; do not assume legacy API keys remain valid.",
+  "source": "https://docs.devin.ai/api-reference/authentication"
+ },
+ {
+  "app": "Reducto",
+  "auth": "API key sent as Bearer credential",
+  "access": "Self-serve developer account and API key; usage is credit-metered",
+  "surface": "REST API and SDKs for document parsing, extraction and processing",
+  "mcp": "MCP server documented",
+  "build": "Build; meter usage and confirm current credit/pricing terms",
+  "note": "API access is separate from any product/office license; pricing terms can change.",
+  "source": "https://docs.reducto.ai/"
+ },
+ {
+  "app": "Ahrefs",
+  "auth": "Bearer API key; OAuth PKCE for Ahrefs Connect integrations",
+  "access": "Workspace owner/admin creates API key; API entitlement requires eligible paid plan; API units billed",
+  "surface": "REST API for SEO metrics, keywords, backlinks and site data",
+  "mcp": "Not checked",
+  "build": "Conditional; paid API entitlement and credit budget",
+  "note": "API key and Ahrefs Connect OAuth are distinct authentication paths.",
+  "source": "https://docs.ahrefs.com/en/api/docs/api-keys-creation-and-management"
+ },
+ {
+  "app": "MrScraper",
+  "auth": "x-api-token header for API; OAuth 2.1 or API key for hosted MCP",
+  "access": "Self-serve dashboard token; usage limits depend on plan and target host",
+  "surface": "Scraping API with sync/async endpoints",
+  "mcp": "Official hosted MCP server documented",
+  "build": "Conditional; plan, host support and scraping policy constraints",
+  "note": "API and hosted MCP have different auth options; check endpoint/host coverage.",
+  "source": "https://docs.mrscraper.com/docs/api/authentication"
+ },
+ {
+  "app": "Brex",
+  "auth": "Bearer user token for own account; OAuth 2.0 partner flow",
+  "access": "Token created by own-account user with admin/card-admin role; developer agreement required; partner apps request user consent",
+  "surface": "Finance APIs for transactions, cards, users and spend controls",
+  "mcp": "Not checked",
+  "build": "Conditional; role, scopes and inactivity expiry",
+  "note": "User tokens expire after extended inactivity; partner distribution follows a separate OAuth track.",
+  "source": "https://developer.brex.com/guides/authentication"
+ },
+ {
+  "app": "Ramp",
+  "auth": "OAuth 2.0 client credentials for API apps",
+  "access": "Admin creates app and credentials; self-build/sandbox available; production apps for other businesses require access approval",
+  "surface": "REST Developer API for spend, users, cards and transactions",
+  "mcp": "Ramp developer docs list MCP/CLI options",
+  "build": "Conditional; admin setup and production access approval for external integrations",
+  "note": "Differentiate own-account/sandbox development from production distribution to customer accounts.",
+  "source": "https://docs.ramp.com/developer-api"
+ },
+ {
+  "app": "Binance",
+  "auth": "API key plus signed requests; Ed25519 recommended; HMAC legacy and RSA supported",
+  "access": "Account/API-key setup subject to identity verification, regional availability and key permissions",
+  "surface": "Spot REST, WebSocket and FIX APIs; private endpoints require signatures",
+  "mcp": "Not checked",
+  "build": "Conditional; eligibility, jurisdiction, key permissions and signing implementation",
+  "note": "Never treat key creation as sufficient for all account products; availability varies by region and verification status.",
+  "source": "https://github.com/binance/binance-spot-api-docs/blob/master/faqs/api_key_types.md"
+ },
+ {
+  "app": "Mailchimp",
+  "auth": "API key for own account; OAuth 2.0 for third-party account connections",
+  "access": "Self-serve account key; OAuth app registration and user consent for multi-account integrations",
+  "surface": "REST Marketing API for audiences, campaigns, automations and reporting",
+  "mcp": "Not checked",
+  "build": "Build; account roles, scopes and OAuth distribution path",
+  "note": "An API key is tied to one Mailchimp account; third-party apps should use OAuth.",
+  "source": "https://mailchimp.com/developer/marketing/api-concepts/authentication/"
+ },
+ {
+  "app": "Front",
+  "auth": "API token for own account; OAuth 2.0 for public integrations",
+  "access": "Self-serve token to test; public integration distributed to Front customers must use OAuth",
+  "surface": "REST API for conversations, contacts, inboxes, teammates and events",
+  "mcp": "Not checked",
+  "build": "Build; OAuth required for multi-customer distribution",
+  "note": "A private API token is a development shortcut, not the public-app authorization model.",
+  "source": "https://dev.frontapp.com/docs/core-api-getting-started"
+ },
+ {
+  "app": "Intercom",
+  "auth": "Workspace access token for private app; OAuth 2.0 for public app",
+  "access": "Private token generated in own workspace; public app users authorize scopes in OAuth",
+  "surface": "REST API for contacts, conversations, tickets, companies and workspace data",
+  "mcp": "Not checked",
+  "build": "Build; choose private vs public integration path and account scopes",
+  "note": "A token is issued to the teammate who installed/regenerated the app and is limited by their access.",
+  "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+ },
+ {
+  "app": "Meta Ads",
+  "auth": "OAuth access token; user, page or system-user token depending on workflow",
+  "access": "Developer app and business assets required; App Review/business verification for broader permissions and production access",
+  "surface": "Marketing API for campaigns, ad sets, ads, audiences and insights",
+  "mcp": "Not checked",
+  "build": "Conditional; app review, business verification, asset roles and access tier",
+  "note": "Default development tier is limited; system-user tokens require business/app alignment and granted asset permissions.",
+  "source": "https://developers.facebook.com/docs/business-management-apis/system-users/overview"
+ },
+ {
+  "app": "GoHighLevel",
+  "auth": "OAuth 2.0 for marketplace integrations; Private Integration Token for own account",
+  "access": "Self-serve private token in location/account; public marketplace app needs OAuth and marketplace requirements",
+  "surface": "REST API v2 for contacts, conversations, calendars, opportunities and locations",
+  "mcp": "Not checked",
+  "build": "Build for own account; conditional for public marketplace distribution",
+  "note": "Private Integration Tokens are distinct from OAuth app credentials and carry selected scopes.",
+  "source": "https://marketplace.gohighlevel.com/docs/Authorization/PrivateIntegrationsToken/index.html"
+ },
+ {
+  "app": "Coda",
+  "auth": "Bearer API token for personal use; OAuth 2.0 for user-facing integrations",
+  "access": "Self-serve developer token; OAuth app authorizes a user's Coda account",
+  "surface": "REST API for docs, tables, rows, pages, controls and permissions",
+  "mcp": "Not checked",
+  "build": "Build; user-level access and API rate limits",
+  "note": "Token access follows the owning Coda account's permissions.",
+  "source": "https://coda.io/developers/apis/v1"
+ },
+ {
+  "app": "Smartsheet",
+  "auth": "Bearer access token; OAuth 2.0 for user-consented integrations",
+  "access": "Self-serve token for own account; OAuth client registration and user consent for distributed apps",
+  "surface": "REST API for sheets, rows, reports, users and attachments",
+  "mcp": "Not checked",
+  "build": "Build; account role, scope, and plan permissions",
+  "note": "Do not conflate personal access tokens with an installable third-party OAuth integration.",
+  "source": "https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication"
+ },
+ {
+  "app": "Harvest",
+  "auth": "Personal access token for scripts; OAuth 2.0 for third-party apps",
+  "access": "Self-serve token in own Harvest account; OAuth application registration for integration distribution",
+  "surface": "REST API v2 for time entries, projects, clients, invoices and users",
+  "mcp": "Not checked",
+  "build": "Build; account/user permissions and OAuth registration for public distribution",
+  "note": "Requests use Bearer authorization and require the Harvest account ID header.",
+  "source": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+ },
+ {
+  "app": "WhatsApp Business",
+  "auth": "Meta access token (user/system user) with WhatsApp Business Account permissions",
+  "access": "Meta developer app, WhatsApp Business Account/phone number; production and advanced permissions may require business verification and review",
+  "surface": "WhatsApp Business Platform Cloud API for messaging, templates, webhooks and media",
+  "mcp": "Not checked",
+  "build": "Conditional; Meta app setup, business verification, phone-number onboarding and messaging policy",
+  "note": "Separate WhatsApp Cloud API product from consumer WhatsApp; token and recipient/business setup are required.",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/"
+ },
+ {
+  "app": "Klaviyo",
+  "auth": "Private API key for own account; OAuth 2.0 for public integrations; public key for client APIs",
+  "access": "Owner/admin/manager creates keys and OAuth apps; OAuth requires user authorization and scopes",
+  "surface": "REST APIs for profiles, lists, campaigns, flows, events, metrics and more",
+  "mcp": "Not checked",
+  "build": "Build; role/scopes and app marketplace review for public listing",
+  "note": "Private keys and public company IDs serve different endpoints; public integrations use OAuth.",
+  "source": "https://developers.klaviyo.com/en/docs/authenticate_"
+ },
+ {
+  "app": "Bright Data",
+  "auth": "Bearer API key for Web Scraper API; product-specific credentials for proxy endpoints",
+  "access": "Self-serve account and dashboard API key; service plans/usage apply",
+  "surface": "Scraper APIs, datasets, proxy/network APIs and web data collection",
+  "mcp": "Official hosted and self-hosted MCP server documented",
+  "build": "Conditional; distinguish API products, usage costs and applicable site/data rules",
+  "note": "Auth is product-specific; scraper endpoints use Bearer key while proxy gateway has separate credential conventions.",
+  "source": "https://docs.brightdata.com/api-reference/web-scraper-api/management-apis/monitor-progress"
+ },
+ {
+  "app": "Vercel",
+  "auth": "Personal/team access token for own account; OAuth tokens for user-facing apps",
+  "access": "Self-serve account token; team resources require appropriate membership and team context",
+  "surface": "REST API for projects, deployments, domains, teams and environment variables",
+  "mcp": "Not checked",
+  "build": "Build; token/team permissions and account plan",
+  "note": "Personal token works with bearer auth; team resources are governed by team membership.",
+  "source": "https://vercel.com/docs/rest-api"
+ },
+ {
+  "app": "Sentry",
+  "auth": "Organization auth token, user token or OAuth 2.0",
+  "access": "Organization manager/admin can create scoped internal integration token; OAuth for third-party apps",
+  "surface": "REST API for organizations, projects, issues, events and releases",
+  "mcp": "Not checked",
+  "build": "Build; select token type and endpoint scopes",
+  "note": "Prefer organization tokens for non-user-specific automation; OAuth token is scoped to selected org.",
+  "source": "https://docs.sentry.io/api/auth/"
+ },
+ {
+  "app": "Attio",
+  "auth": "Workspace API key; OAuth for third-party applications",
+  "access": "Self-serve API key in workspace settings; only admins can create keys",
+  "surface": "REST API for records, objects, lists, notes, tasks and webhooks",
+  "mcp": "Not checked",
+  "build": "Build; key scopes and workspace permissions",
+  "note": "API keys can be scoped to specific workspace capabilities; use OAuth when connecting multiple customer workspaces.",
+  "source": "https://attio.com/help/reference/apps/generating-an-api-key"
+ },
+ {
+  "app": "Twenty",
+  "auth": "Bearer API key",
+  "access": "Self-serve key in workspace settings; key inherits user/workspace access",
+  "surface": "REST API for CRM objects and metadata",
+  "mcp": "Not checked",
+  "build": "Build; workspace permissions and current API maturity",
+  "note": "Use the official developer API docs and verify endpoint coverage for the intended object before implementation.",
+  "source": "https://docs.twenty.com/developers/extend/api"
+ },
+ {
+  "app": "Zoho CRM",
+  "auth": "OAuth 2.0 access/refresh tokens; self-client for own org",
+  "access": "Self-client registration for own data; production integrations require client registration and user/org consent",
+  "surface": "REST API v7 for CRM modules, records, metadata and bulk operations",
+  "mcp": "Not checked",
+  "build": "Build; regional data center, scopes and API credits",
+  "note": "OAuth domain and API endpoint vary by data center; apply least-privilege scopes.",
+  "source": "https://www.zoho.com/crm/developer/docs/api/v7/"
+ },
+ {
+  "app": "Close",
+  "auth": "API key with Basic Auth for internal use; OAuth 2.0 for user-facing integrations",
+  "access": "Self-serve user/organization API keys; public OAuth app must be requested/enabled for other organizations",
+  "surface": "REST API for leads, contacts, opportunities, activities and webhooks",
+  "mcp": "Official remote MCP server documented",
+  "build": "Build internal; conditional public OAuth distribution",
+  "note": "API key access inherits the linked user's membership; public integrations require OAuth.",
+  "source": "https://developer.close.com/integrations"
+ },
+ {
+  "app": "Copper",
+  "auth": "API key/token for own account; OAuth 2.0 for third-party app integration",
+  "access": "API token generated in Copper settings; OAuth client registration through Copper developer/partner process",
+  "surface": "REST API for people, companies, opportunities, tasks and activities",
+  "mcp": "Not checked",
+  "build": "Conditional; account entitlement and OAuth app registration for distribution",
+  "note": "API keys are user/account-bound; confirm current API entitlement before committing implementation.",
+  "source": "https://developer.copper.com/introduction/authentication.html"
+ },
+ {
+  "app": "DealCloud",
+  "auth": "OAuth/token authentication for tenant-specific REST APIs",
+  "access": "Customer tenant and administrator-enabled API access required; host and permissions are environment-specific",
+  "surface": "REST APIs for DealCloud CRM, entities and workflows",
+  "mcp": "Not checked",
+  "build": "Conditional; customer entitlement, tenant URL and admin configuration",
+  "note": "Public docs describe API patterns, but commercial account access may be contract-provisioned rather than self-serve.",
+  "source": "https://api.docs.dealcloud.com/docs"
+ },
+ {
+  "app": "Podio",
+  "auth": "OAuth 2.0; app token for a single app context",
+  "access": "Self-serve client registration and user consent; app tokens require app-level access",
+  "surface": "REST API for items, apps, workspaces, comments and files",
+  "mcp": "Not checked",
+  "build": "Build; app-level permissions and API limits",
+  "note": "OAuth is the standard protocol; use an app token only where a single Podio app is the intended boundary.",
+  "source": "https://developers.podio.com/authentication"
+ },
+ {
+  "app": "Help Scout",
+  "auth": "OAuth 2.0; Inbox API supports authorization-code and client-credentials flows",
+  "access": "Self-serve OAuth app registration by an active user; active invited account user and Access API permission required",
+  "surface": "Inbox API v2 for mailboxes, conversations, customers and users; separate Docs API",
+  "mcp": "Not checked",
+  "build": "Build; account permission and API enablement can block otherwise valid tokens",
+  "note": "A valid OAuth token may still lack the account-level Access API permission.",
+  "source": "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+ },
+ {
+  "app": "SendGrid",
+  "auth": "API key via Bearer token; API key scopes configurable",
+  "access": "Self-serve API key creation in account settings; account verification and sender/domain setup may be required for sending",
+  "surface": "REST APIs for email delivery, contacts, templates, statistics and marketing",
+  "mcp": "Not checked",
+  "build": "Build; sender verification, key scope and account sending limits",
+  "note": "Separate API authentication from sender identity verification and deliverability prerequisites.",
+  "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication"
+ },
+ {
+  "app": "Notion",
+  "auth": "Internal integration token for own workspace; OAuth for public integrations",
+  "access": "Self-serve internal integration with explicit page sharing; public integrations require OAuth install and user consent",
+  "surface": "Notion REST API for pages, databases, blocks, comments and users",
+  "mcp": "Official MCP connector documented separately",
+  "build": "Build; page sharing, scopes and workspace admin policies",
+  "note": "Creating an integration does not grant access to pages until they are shared with it.",
+  "source": "https://developers.notion.com/reference/intro"
+ },
+ {
+  "app": "Pylon",
+  "auth": "Bearer API token",
+  "access": "Only workspace admins can create API tokens",
+  "surface": "REST API for customers, issues and support workflows",
+  "mcp": "Not checked",
+  "build": "Build; admin token creation and org-level access",
+  "note": "Token represents the organization and activity is attributed to its named token.",
+  "source": "https://docs.usepylon.com/pylon-docs/developer/api/authentication"
+ },
+ {
+  "app": "Plain",
+  "auth": "Scoped API key attached to a machine user; OAuth for acting as a workspace user",
+  "access": "Workspace admin creates machine users and fine-grained keys; customer-facing MCP uses OAuth",
+  "surface": "GraphQL API for customers, threads, messages, teams and support objects",
+  "mcp": "Official MCP server documented",
+  "build": "Build; machine user setup and fine-grained permission selection",
+  "note": "API-key and person OAuth flows have different identity/permission models.",
+  "source": "https://plain.com/docs/graphql/authentication"
+ },
+ {
+  "app": "Gorgias",
+  "auth": "API key (Basic Auth) for private app; OAuth 2.0 required for public app",
+  "access": "Private key created by account admin; public app credentials issued after partner app setup/review",
+  "surface": "REST API for accounts, customers, tickets, messages and integrations",
+  "mcp": "Not checked",
+  "build": "Build private; conditional public app partner review and OAuth",
+  "note": "Public app requires OAuth; private API key inherits the creating user's permissions.",
+  "source": "https://developers.gorgias.com/reference/authentication"
+ },
+ {
+  "app": "Gladly",
+  "auth": "Token-based Basic Auth using agent email and API token",
+  "access": "Gladly admin must grant API User permission; user then creates own token",
+  "surface": "REST APIs for customers, conversations, contacts, agents, tasks and webhooks",
+  "mcp": "Not checked",
+  "build": "Conditional; enterprise tenant and administrator permission setup",
+  "note": "API tokens are associated with a designated agent profile and are only shown once.",
+  "source": "https://developer.gladly.com/rest/"
+ },
+ {
+  "app": "LinkedIn Ads",
+  "auth": "Three-legged OAuth 2.0 member access token; bearer on API requests",
+  "access": "Developer app and product-level API access application/approval required; ad account member roles required",
+  "surface": "Marketing APIs for ads, campaigns, analytics, conversions and lead sync",
+  "mcp": "Not checked",
+  "build": "Conditional; product approval, scopes, partner terms and account role",
+  "note": "Two-legged client credentials are not available for Marketing API use cases; some products are restricted.",
+  "source": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start?view=li-lms-2026-09"
+ },
+ {
+  "app": "systeme.io",
+  "auth": "Public API key",
+  "access": "Self-serve keys created in account Settings > MCP & API keys; up to three keys, optional expiration",
+  "surface": "Public API for contacts, tags, products, offers, bookings, automation and webhooks",
+  "mcp": "MCP documented alongside API key settings",
+  "build": "Build; account-level key and product-supported endpoints",
+  "note": "Key secret is shown only once at creation; supported API surface is a selected subset of product functions.",
+  "source": "https://help.systeme.io/article/2323-how-to-use-systeme-io-public-api"
+ },
+ {
+  "app": "Threads (Meta)",
+  "auth": "OAuth access token for a Threads user, with approved scopes",
+  "access": "Meta developer app configured for Threads use case; user consent and app permissions apply",
+  "surface": "Threads API for publishing, profiles, media, replies, insights, search and webhooks",
+  "mcp": "Not checked",
+  "build": "Build; app use case, scopes, rate limits and Meta review where required",
+  "note": "Threads API is separate from generic Facebook Graph API objects despite both using Meta developer infrastructure.",
+  "source": "https://developers.facebook.com/documentation/threads/"
+ },
+ {
+  "app": "Discord",
+  "auth": "Bot token for bot automation; OAuth 2.0 authorization-code flow for user access",
+  "access": "Self-serve developer application; bot must be invited to server; some scopes/privileged intents need approval",
+  "surface": "REST API and Gateway for servers, channels, messages, interactions and webhooks",
+  "mcp": "Not checked",
+  "build": "Build; bot invite, permission scopes, intents and platform policy",
+  "note": "Do not automate normal user accounts; use an application bot or supported OAuth flow.",
+  "source": "https://docs.discord.com/developers/topics/oauth2"
+ },
+ {
+  "app": "Snowflake",
+  "auth": "OAuth 2.0 or key-pair authentication for SQL API",
+  "access": "Snowflake account, provisioned user/role and warehouse/database privileges required",
+  "surface": "REST SQL API to execute queries and manage supported database operations",
+  "mcp": "Official Snowflake MCP server/tooling documentation exists; not checked for this integration path",
+  "build": "Conditional; customer account, role grants, network policy and compute costs",
+  "note": "The API surface is documented, but useful access depends on the connected account's grants and warehouse.",
+  "source": "https://docs.snowflake.com/en/developer-guide/sql-api/index"
+ },
+ {
+  "app": "MongoDB Atlas",
+  "auth": "Atlas Administration API public/private API keys with HTTP Digest authentication",
+  "access": "Organization owner/admin or project-level role creates keys; IP access list and role assignment required",
+  "surface": "Atlas Administration REST API for projects, clusters, users, backups and configuration",
+  "mcp": "Not checked",
+  "build": "Conditional; Atlas organization/project membership, API key roles and IP allowlist",
+  "note": "Distinguish Atlas Admin API (control plane) from database connection credentials (data plane).",
+  "source": "https://www.mongodb.com/docs/atlas/api/"
+ },
+ {
+  "app": "Datadog",
+  "auth": "API key for write/reporting endpoints; application key for read endpoints; scoped PATs supported",
+  "access": "Organization permissions govern key creation; region/site-specific API host",
+  "surface": "REST APIs across monitoring, logs, metrics, incidents, dashboards and account management",
+  "mcp": "Not checked",
+  "build": "Build; endpoint-specific key pairing, scopes and regional hostname",
+  "note": "Classic reads often need both API and application keys; PAT support can provide scoped single-credential auth for supported endpoints.",
+  "source": "https://docs.datadoghq.com/api/latest/authentication/"
+ },
+ {
+  "app": "Clay",
+  "auth": "Clay API key for Clay-native API/CLI; connected services use their own provider credentials",
+  "access": "Self-serve API key from Clay API & CLI settings; usage consumes plan actions/credits",
+  "surface": "Clay public API/CLI plus HTTP API enrichments for external endpoints",
+  "mcp": "Clay MCP for Reps and agent plugin are documented with separate setup/auth",
+  "build": "Build; workspace plan, Clay credits/actions, and separate auth for connected services",
+  "note": "The Clay-native key is not a universal key for all providers called through Clay HTTP API.",
+  "source": "https://university.clay.com/docs/guide-find-clay-api-key"
+ },
+ {
+  "app": "Firecrawl",
+  "auth": "API key in SDK/client requests",
+  "access": "Self-serve dashboard account and key; credits/plan determine usage",
+  "surface": "REST API and SDKs for scrape, crawl, map, batch scrape and search",
+  "mcp": "Official MCP integration documented",
+  "build": "Build; usage credits and target-site restrictions",
+  "note": "Treat older signup-credit claims in tutorials as stale; verify current account quota before estimating spend.",
+  "source": "https://docs.firecrawl.dev/developer-guides/common-sites/github"
+ },
+ {
+  "app": "LiveAgent",
+  "auth": "Admin-generated API key/token; built-in MCP also supports OAuth 2.1 or bearer token",
+  "access": "Administrator generates API key; API scopes are selected in docs/authorization",
+  "surface": "REST APIs for agents, tickets, customers, departments and reporting",
+  "mcp": "Official built-in MCP server documented",
+  "build": "Build; admin access and account API limits",
+  "note": "Cloud API rate limit is documented per key; private MCP channels also depend on bot membership.",
+  "source": "https://support.liveagent.com/docs/api/v4/"
+ },
+ {
+  "app": "Pumble",
+  "auth": "API key from API add-on; MCP connector uses OAuth/bearer per supported flow",
+  "access": "Install/authorize API add-on, then workspace users generate individual keys; all plans",
+  "surface": "Public API add-on for messages, reactions, channels and user-visible channel/DM lists",
+  "mcp": "Official MCP server documented",
+  "build": "Build; API add-on installation, user key context, private-channel membership",
+  "note": "The key acts with the generating user's visibility; private channel history requires the API add-on bot to be a member.",
+  "source": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"
+ },
+ {
+  "app": "Gumroad",
+  "auth": "Manually generated access token for own account; OAuth for any user's account",
+  "access": "Self-serve app creation in advanced settings; user consent for other-account integration",
+  "surface": "REST API v2 for products, sales, subscribers, offers and payouts",
+  "mcp": "Not checked",
+  "build": "Build; seller account, OAuth redirect and endpoint-specific scope",
+  "note": "Own-account token does not expire until revoked; general-purpose integrations use OAuth authorization.",
+  "source": "https://gumroad.com/help/article/280-create-application-api"
+ },
+ {
+  "app": "Consensus",
+  "auth": "API key in x-api-key header; MCP connection supported",
+  "access": "Self-serve from API & MCP Dashboard; usage quota is shared with app and MCP by account plan",
+  "surface": "REST search and asynchronous Threads API for cited scholarly research",
+  "mcp": "Official MCP endpoint documented",
+  "build": "Build; plan usage allowance and rate limits",
+  "note": "API became self-serve in 2026; full-text excerpts require eligible paid plan.",
+  "source": "https://help.consensus.app/en/articles/16516328-the-consensus-api"
+ },
+ {
+  "app": "YouTube Transcript",
+  "auth": "Bearer API key",
+  "access": "Self-serve account/API key; credits or active plan govern paid endpoints",
+  "surface": "REST API for YouTube transcripts, video metadata, search, channels and playlists",
+  "mcp": "Official hosted MCP server documented",
+  "build": "Build; API credits and transcript availability per video",
+  "note": "A free metadata/language check can avoid spending a transcript credit when a video has no captions.",
+  "source": "https://transcriptapi.com/docs/getting-started/"
+ },
+ {
+  "app": "Grain",
+  "auth": "Personal or workspace access token; OAuth 2.0 for integrations distributed to users",
+  "access": "PAT available on all plans; workspace token requires admin and Business/Enterprise; OAuth app for public integrations",
+  "surface": "Public API v2 for recordings, transcripts, highlights, uploads, clips and webhooks",
+  "mcp": "Official MCP supports personal tokens; workspace token not supported in MCP",
+  "build": "Conditional; workspace-level access entitlement, user permissions and OAuth verification",
+  "note": "The v1 beta API was sunset in September 2026; use v2.",
+  "source": "https://support.grain.com/en/articles/18792556-grain-api"
+ },
+ {
+  "app": "Higgsfield",
+  "auth": "API product uses API key; CLI/MCP signs in through Higgsfield account without an API key",
+  "access": "CLI/MCP require active subscription; REST API is separate self-serve account with funded API balance",
+  "surface": "REST API for asynchronous image/video generation; CLI and MCP are separate agent surfaces",
+  "mcp": "Official MCP and CLI documented",
+  "build": "Conditional; separate API billing balance or paid subscription credits depending on surface",
+  "note": "Do not conflate subscription credits for CLI/MCP with the independently billed API product.",
+  "source": "https://higgsfield.ai/creator-hub/help-center/integrations/what-is-the-higgsfield-api"
+ },
+ {
+  "app": "iPayX",
+  "auth": "Bearer production or sandbox API key",
+  "access": "Self-serve account and dashboard key; free and paid API tiers; free MCP includes capped daily use",
+  "surface": "REST FX transaction audit/rate API with signed webhooks",
+  "mcp": "Official MCP server documented",
+  "build": "Conditional; paid tier needed for full forensic results; confirm exact product terms before launch",
+  "note": "Published docs list a free daily allowance and a paid full-report tier; API domain branding is still evolving.",
+  "source": "https://www.ipayx.ai/docs/api"
+ },
+ {
+  "app": "Sherlock",
+  "auth": "No remote API auth; local command-line application",
+  "access": "Open source install/run from Python package or source repository; no vendor account",
+  "surface": "CLI checks username availability by querying site-specific public profile URLs",
+  "mcp": "Not checked",
+  "build": "Build for local CLI workflows; no vendor-hosted API integration surface",
+  "note": "This is a local OSINT utility, not a hosted SaaS API; implementations must respect queried sites' policies and rate limits.",
+  "source": "https://github.com/sherlock-project/sherlock"
+ },
+ {
+  "app": "Mermaid CLI",
+  "auth": "No API credential; local Node.js CLI executable",
+  "access": "Open source package install; runtime requires Node.js and Mermaid dependencies/browser setup as documented",
+  "surface": "Command-line renderer that converts Mermaid definitions to SVG/PNG/PDF; no hosted API",
+  "mcp": "Not checked",
+  "build": "Build locally; operational requirements are runtime and deployment dependencies, not vendor access",
+  "note": "Treat this as a local CLI tool rather than a third-party SaaS API.",
+  "source": "https://github.com/mermaid-js/mermaid-cli"
+ },
+ {
+  "app": "Fanbasis",
+  "auth": "Merchant API credentials/session secret for server-generated checkout sessions; client SDK consumes session secret",
+  "access": "Merchant account and product setup required; account API credentials and exact server API access may depend on merchant provisioning",
+  "surface": "Embedded checkout SDK, session creation and transaction verification; public docs expose checkout integration",
+  "mcp": "Not checked",
+  "build": "Conditional; merchant account, credential provisioning and payment compliance",
+  "note": "Public docs substantiate embedded checkout and session-secret flow; confirm account API scope with FanBasis before building broader admin automation.",
+  "source": "https://demo.embedded.fanbasis.io/docs/how-it-works"
+ },
+ {
+  "app": "Waterfall.io",
+  "auth": "x-waterfall-api-key header",
+  "access": "Business account/API key; usage and provider coverage depend on commercial plan",
+  "surface": "Prospector, contact/phone enrichment, company enrichment, email verification and job-change APIs",
+  "mcp": "Official API documentation available; MCP not checked",
+  "build": "Conditional; data credits, endpoint preview/availability and enrichment compliance",
+  "note": "Waterfall advertises a unified API over multiple data vendors; verify current endpoint availability and usage terms for intended use.",
+  "source": "https://www.waterfall.io/"
+ },
+ {
+  "app": "Paygent Connect",
+  "auth": "NMI API security key for NMI gateway APIs; exact Paygent Connect credential path requires partner/account confirmation",
+  "access": "Assignment source points to NMI partner channel; partner portal, merchant configuration and NMI go-live approval can apply",
+  "surface": "NMI Gateway APIs support payments, merchant boarding, settings and reporting; specific Paygent Connect endpoint coverage is not public in the lead page",
+  "mcp": "Not checked",
+  "build": "Conditional; partner entitlement, underwriting/compliance, merchant account and NMI integration review",
+  "note": "This inventory label is ambiguous: the linked lead is an NMI partner page, while public API docs describe NMI gateway. Validate the exact Paygent Connect product and environment with the vendor before implementation.",
+  "source": "https://docs.nmi.com/reference/nmi-gateway-features"
+ }
+]
